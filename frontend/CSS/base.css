@@ -1,0 +1,41 @@
+:root {
+  --primary: #5b4bdb;
+  --primary-dark: #4a3bc2;
+  --primary-soft: #6c6fd1;
+  --danger: #e11d48;
+  --success: #15803d;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --bg: #f5f6fc;
+  --card: #fff;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(30, 27, 75, 0.08), 0 8px 24px rgba(30, 27, 75, 0.06);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family:
+    'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.4;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+.hidden {
+  display: none !important; /* wins over any display set on an id */
+}
+label i,
+h2 i {
+  margin-right: 6px;
+  color: #5b5fc7;
+}
+button i {
+  margin-right: 6px;
+}
