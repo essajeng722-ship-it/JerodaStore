@@ -1,0 +1,59 @@
+/* Mobile first: base styles are for phones. */
+
+@media (min-width: 480px) {
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .fields .wide,
+  .fields .field:has(textarea),
+  .fields .field:has(input[type='file']) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ===== Tablets (>= 768px) ===== */
+@media (min-width: 768px) {
+  .main-header {
+    padding: 1rem 2rem;
+  }
+  .brand h1 {
+    font-size: 1.5rem;
+  }
+  .main-section {
+    padding: 0 1.5rem;
+  }
+  .search-add {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-box {
+    flex: 1;
+    max-width: 480px;
+  }
+  .actions {
+    justify-content: flex-end;
+  }
+  .actions button {
+    min-width: 130px;
+  }
+}
+
+/* ===== Laptops / desktops (>= 1024px) ===== */
+@media (min-width: 1024px) {
+  .main-section {
+    padding: 0 2rem;
+  }
+  .product-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ===== Large screens (>= 1440px) ===== */
+@media (min-width: 1440px) {
+  .product-list {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeroda Store</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
+      integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="main-header">
+        <img src="assets/image/logo.svg" alt="" id="logo" />
+        <div class="brand">
+          <h1>Jeroda Store</h1>
+          <p>Online shop</p>
+        </div>
+        <div id="user-bar" class="hidden">
+          <span id="user-name"></span>
+          <button type="button" id="cart-btn" class="hidden">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Cart (<span id="cart-count">0</span>)
+          </button>
+          <button type="button" id="logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <main class="main-section">
+        <section id="login-box">
+          <h2>Log in</h2>
+          <div class="field">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" />
+          </div>
+          <div class="actions">
+            <button type="button" id="register-btn">Create account</button>
+            <button type="button" id="login-btn">Login</button>
+          </div>
+          <p id="login-msg"></p>
+        </section>
+
+        <div id="shop" class="hidden">
+        <div class="search-add">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input
+              type="text"
+              id="search-input"
+              name="search-input"
+              placeholder="Search by name, brand, category..."
+            />
+            <button type="button" class="search-btn" id="search-btn">
+              Search
+            </button>
+          </div>
+          <button type="button" id="add-item-btn">
+            <i class="fa-solid fa-plus"></i>
+            Add item
+          </button>
+        </div>
+
+        <p id="status"></p>
+
+        <section id="cart" class="hidden">
+          <h2><i class="fa-solid fa-cart-shopping"></i> Your cart</h2>
+          <ul id="cart-items"></ul>
+          <p id="cart-total"></p>
+          <div class="field">
+            <label for="delivery">Delivery details</label>
+            <textarea
+              id="delivery"
+              rows="3"
+              placeholder="your name, phone number and address"
+            ></textarea>
+          </div>
+          <div class="actions">
+            <button type="button" id="close-cart">Close</button>
+            <button type="button" id="order-btn">Place order</button>
+          </div>
+          <p id="cart-msg"></p>
+        </section>
+
+        <!-- Admin only. Hidden until the user clicks "Add item". novalidate: validation is done in validation.js -->
+        <form id="add-product-form" class="hidden" novalidate>
+          <input type="hidden" id="edit-id" />
+          <h2 id="formTitle">Add product</h2>
+          <div class="fields">
+            <div class="field">
+              <label for="name">Product Name</label>
+              <input
+                type="text"
+                name="name"
+                id="name"
+                placeholder="eg. wireless headphones"
+              />
+            </div>
+            <div class="field">
+              <label for="brand">Brand</label>
+              <input
+                type="text"
+                id="brand"
+                name="brand"
+                placeholder="eg. sony"
+              />
+            </div>
+            <div class="field">
+              <label for="description">Description</label>
+              <textarea
+                name="description"
+                rows="3"
+                id="description"
+                placeholder="a short description"
+              ></textarea>
+            </div>
+            <div class="field">
+              <label for="price">Price</label>
+              <input
+                name="price"
+                type="number"
+                min="0"
+                step="0.01"
+                id="price"
+                value="0"
+              />
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <input
+                type="text"
+                name="category"
+                id="category"
+                placeholder="eg. electronics"
+              />
+            </div>
+            <div class="field">
+              <label for="stock">Stock quantity</label>
+              <input
+                name="stock"
+                type="number"
+                min="0"
+                step="1"
+                id="stock"
+                value="0"
+              />
+            </div>
+            <div class="field">
+              <label for="releasedate">Release date</label>
+              <input name="releaseDate" type="date" id="releasedate" />
+            </div>
+            <label class="check wide">
+              <input name="available" id="available" type="checkbox" checked />
+              Available for sale
+            </label>
+            <div class="field">
+              <label for="image">Image (optional)</label>
+              <input type="file" accept="image/*" id="image" />
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" id="cancel-form">
+              <i class="fa-solid fa-xmark"></i> Cancel
+            </button>
+            <button type="submit" class="btn primary" id="save-btn">
+              <i class="fa-solid fa-floppy-disk"></i>
+              Save product
+            </button>
+          </div>
+          <ul id="messages"></ul>
+        </form>
+
+        <div class="list-header">
+          <h2>Products</h2>
+          <span id="product-count"></span>
+        </div>
+
+        <section id="product-list" class="product-list"></section>
+        </div>
+      </main>
+
+      <footer>
+        <p>&copy; 2026 Jeroda. All rights Reserved.</p>
+      </footer>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
