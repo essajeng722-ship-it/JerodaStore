@@ -12,11 +12,13 @@ export const imageVersions = {};
 // The backend may name the flag differently (available / isAvailable / productAvailable)
 // or send it as a string. If it is missing entirely, fall back to the stock quantity.
 export function isProductAvailable(p) {
+  //No stock always means unavailable even if the checkbox is ticked
+  if (!(Number(p.quantity) > 0)) return false;
   const raw = p.available ?? p.isAvailable ?? p.productAvailable;
   if (typeof raw === 'boolean') return raw;
   if (typeof raw === 'string') return raw.toLowerCase() === 'true';
   if (typeof raw === 'number') return raw !== 0;
-  return Number(p.quantity) > 0;
+  return true;
 }
 
 export async function loadProducts(keyword) {
