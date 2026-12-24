@@ -13,6 +13,8 @@ import {
   cartSection,
   closeCartBtn,
   orderBtn,
+  stock,
+  available,
 } from './dom.js';
 import { getToken, getUser } from './api.js';
 import { enableLiveInvalidReset } from './UI.js';
@@ -35,14 +37,11 @@ form.addEventListener('submit', handleSubmit);
 searchBtn.addEventListener('click', () =>
   loadProducts(searchInput.value.trim()),
 );
+//available to be automically checked if soock quantity exceeds 0
+stock.addEventListener('input', () => {
+  available.checked = Number(stock.value) > 0;
+});
 
-// searchInput.addEventListener('keydown', (e) => {
-//   if (e.key === 'Enter') loadProducts(searchInput.value.trim());
-//   if (e.key === 'Escape') {
-//     searchInput.value = '';
-//     loadProducts();
-//   }
-// });
 // Search while typing. We wait 300 ms after the last key so the server
 // is not called on every single letter. An empty box loads all products.
 let searchTimer;
