@@ -1,6 +1,6 @@
 // Talks to the Node.js backend.
 // When you deploy the backend, change this to its public URL (e.g. https://my-app.up.railway.app/api).
-export const API_BASE = 'http:// /api';
+export const API_BASE = 'https://jerodastore-production.up.railway.app/api';
 
 // ----- login helpers (the token is remembered in the browser) -----
 export function getToken() {
