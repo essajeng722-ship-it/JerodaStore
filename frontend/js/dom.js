@@ -11,7 +11,8 @@ export const searchInput = document.getElementById('search-input');
 export const searchBtn = document.getElementById('search-btn');
 export const editIdInput = document.getElementById('edit-id');
 export const formTitle = document.getElementById('formTitle');
-
+export const stock= document.getElementById('stock');
+export const available = document.getElementById('available');
 // Login
 export const loginBox = document.getElementById('login-box');
 export const usernameInput = document.getElementById('login-username');
