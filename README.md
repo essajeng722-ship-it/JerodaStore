@@ -5,8 +5,22 @@ A simple full-stack online shop.
   The order is emailed to the shop owner.
 - **Admins** log in, then add, edit and delete products.
 
-**Live demo:** 
+**Live demo: https://jerodastore.netlify.app
 **Team:** Essa Jeng and Mamadou Alieu Jallow
+
+## Contents
+1. [Tech stack](#tech-stack)
+2. [Project structure](#project-structure)
+3. [Setup](#setup)
+4. [The .env file](#the-env-file)
+5. [Roles: who can do what](#roles-who-can-do-what)
+6. [API endpoints](#api-endpoints)
+7. [How the frontend works](#how-the-frontend-works)
+8. [Testing with Postman](#testing-with-postman)
+9. [Security](#security)
+10. [Deployment](#deployment)
+11. [Troubleshooting](#troubleshooting)
+
 
 ## Tech stack
 
@@ -174,6 +188,12 @@ from `EMAIL_USER` to `ORDER_EMAIL`. Stock is not reduced after an order.
 - Admin routes are checked on the server, so hiding a button is not the only protection.
 - Use HTTPS when deployed.
 
+## Deployment
+- **Backend** (Railway): add the `.env` values as environment variables and use a hosted
+  PostgreSQL database.
+- **Frontend** (Netlify): set `API_BASE` in `frontend/js/api.js` to the backend's HTTPS URL,
+  then deploy the `frontend` folder (no build step).
+  
 ## Troubleshooting
 
 | Problem | Cause and fix |
